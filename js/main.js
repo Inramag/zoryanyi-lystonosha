@@ -32,6 +32,16 @@
             ui.closeDeveloper();
         });
 
+        click('btn-about', () => {
+            game.sound.play('button');
+            ui.openAbout();
+        });
+
+        click('btn-about-close', () => {
+            game.sound.play('button');
+            ui.closeAbout();
+        });
+
         click('btn-mute', () => {
             const muted = !game.sound.muted;
             game.sound.setMuted(muted);
@@ -42,10 +52,16 @@
             click('ability-' + name, () => game.useAbility(name));
         });
 
-        // Клік по затемненому тлу закриває вікно розробника
+        // Клік по затемненому тлу закриває вікно розробника або вікно про гру
         document.getElementById('developer-modal').addEventListener('click', (event) => {
             if (event.target.id === 'developer-modal') {
                 ui.closeDeveloper();
+            }
+        });
+
+        document.getElementById('about-modal').addEventListener('click', (event) => {
+            if (event.target.id === 'about-modal') {
+                ui.closeAbout();
             }
         });
     }

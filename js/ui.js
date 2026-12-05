@@ -15,6 +15,7 @@
             };
 
             this.modal = $('developer-modal');
+            this.aboutModal = $('about-modal');
             this.cache = {};
             this.denyTimers = {};
 
@@ -75,6 +76,7 @@
 
             if (name === 'game') {
                 this.modal.classList.add('hidden');
+                this.aboutModal.classList.add('hidden');
             }
         }
 
@@ -136,6 +138,14 @@
 
         closeDeveloper() {
             this.modal.classList.add('hidden');
+        }
+
+        openAbout() {
+            this.aboutModal.classList.remove('hidden');
+        }
+
+        closeAbout() {
+            this.aboutModal.classList.add('hidden');
         }
     }
 

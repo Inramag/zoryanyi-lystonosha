@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Зоряний листоноша</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
     <main id="game-container">
@@ -58,6 +58,7 @@
                    та оминай грозові хмари!</p>
 
                 <button id="btn-start" class="main-button" type="button">Почати гру</button>
+                <button id="btn-about" class="secondary-button" type="button">Про гру</button>
                 <button id="btn-developer" class="secondary-button" type="button">Про розробника</button>
                 <button id="btn-mute" class="secondary-button" type="button">Звук: увімк</button>
 
@@ -93,6 +94,18 @@
             </div>
         </section>
 
+        <!-- Вікно про гру -->
+        <div id="about-modal" class="modal hidden">
+            <div class="panel">
+                <h2>ПРО ГРУ</h2>
+                <p class="about-text">Привіт, літоноше! Ти керуєш маленьким летючим кораблем-листоношею. Нічне небо над сонним містом згасло — зорі погасли. Твоя мета: збирати зорі і повертати світло на небо.</p>
+                <p class="about-text">Облітай грозові хмари з блискавками — вони крадуть світло. Збиравши зорі трьох видів (жовті, бірюзові, срібні), ти набираєш заряд світла.</p>
+                <p class="about-text">Витрачай світло на здібності: «Роса» лікує, «Місячний щит» захищає, «Попутний вітер» прискорює.</p>
+                <p class="about-text">Удачі на небі!</p>
+                <button id="btn-about-close" class="main-button" type="button">Закрити</button>
+            </div>
+        </div>
+
         <!-- Вікно про розробника -->
         <div id="developer-modal" class="modal hidden">
             <div class="panel">
@@ -106,15 +119,15 @@
         </div>
     </main>
 
-    <script src="js/sprites.js"></script>
-    <script src="js/input.js"></script>
-    <script src="js/background.js"></script>
-    <script src="js/particles.js"></script>
-    <script src="js/player.js"></script>
-    <script src="js/objects.js"></script>
-    <script src="js/audio.js"></script>
-    <script src="js/ui.js"></script>
-    <script src="js/game.js"></script>
-    <script src="js/main.js"></script>
+    <script src="js/sprites.js?v=11"></script>
+    <script src="js/input.js?v=11"></script>
+    <script src="js/background.js?v=11"></script>
+    <script src="js/particles.js?v=11"></script>
+    <script src="js/player.js?v=11"></script>
+    <script src="js/objects.js?v=11"></script>
+    <script src="js/audio.js?v=11"></script>
+    <script src="js/ui.js?v=11"></script>
+    <script src="js/game.js?v=11"></script>
+    <script src="js/main.js?v=11"></script>
 </body>
 </html>

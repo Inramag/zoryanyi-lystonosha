@@ -327,3 +327,24 @@ body {
 .dev-data .label {
     display: block;
 }
+
+/* Вікно «Про гру» */
+.lore {
+    margin: 0.9em 0 1.1em;
+    text-align: left;
+    line-height: 1.35;
+}
+
+.lore dt {
+    margin-top: 0.55em;
+    color: #ffd23f;
+    font-weight: bold;
+}
+
+.lore dt:first-child {
+    margin-top: 0;
+}
+
+.lore dd {
+    margin-left: 0;
+}
