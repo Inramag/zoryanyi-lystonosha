@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Зоряний листоноша</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main id="game-container">
+        <canvas id="game"></canvas>
+
+        <!-- Ігрова панель -->
+        <div id="hud" class="hud hidden">
+            <div class="hud-left">
+                <div class="lives">
+                    <canvas class="life-icon"></canvas>
+                    <canvas class="life-icon"></canvas>
+                    <canvas class="life-icon"></canvas>
+                    <canvas id="shield-icon" class="shield-icon"></canvas>
+                </div>
+                <div class="energy">
+                    <span class="label">СВІТЛО</span>
+                    <div class="energy-bar"><div id="energy-fill"></div></div>
+                    <span id="energy-value" class="small">0 / 100</span>
+                </div>
+                <div class="turbo">
+                    <span class="label">ВІТЕР</span>
+                    <span id="hud-turbo" class="small">—</span>
+                </div>
+            </div>
+
+            <div class="hud-right">
+                <div><span class="label">РАХУНОК</span> <span id="hud-score">0</span></div>
+                <div><span class="label">РЕКОРД</span> <span id="hud-best">0</span></div>
+                <div><span class="label">РІВЕНЬ</span> <span id="hud-level">1</span></div>
+            </div>
+
+            <div class="abilities">
+                <button id="ability-heal" class="ability unavailable" type="button">
+                    <span class="key">1</span> РОСА <span class="cost">50</span>
+                </button>
+                <button id="ability-shield" class="ability unavailable" type="button">
+                    <span class="key">2</span> МІСЯЧНИЙ ЩИТ <span class="cost">75</span>
+                </button>
+                <button id="ability-turbo" class="ability unavailable" type="button">
+                    <span class="key">3</span> ПОПУТНИЙ ВІТЕР <span class="cost">100</span>
+                </button>
+                <button id="btn-pause" class="ability pause-button" type="button">ПАУЗА</button>
+            </div>
+        </div>
+
+        <!-- Головне меню -->
+        <section id="menu" class="screen">
+            <div class="panel">
+                <h1>ЗОРЯНИЙ ЛИСТОНОША</h1>
+                <p class="lead">Зорі над містом згасли. Збирай їх, повертай світло на небо
+                   та оминай грозові хмари!</p>
+
+                <button id="btn-start" class="main-button" type="button">Почати гру</button>
+                <button id="btn-developer" class="secondary-button" type="button">Про розробника</button>
+                <button id="btn-mute" class="secondary-button" type="button">Звук: увімк</button>
+
+                <p id="menu-best" class="best">Рекорд: 0</p>
+
+                <ul class="hints">
+                    <li>WASD або стрілки — рух у восьми напрямках</li>
+                    <li>1 — роса (50 світла), 2 — місячний щит (75), 3 — попутний вітер (100)</li>
+                    <li>Esc або P — пауза</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Пауза -->
+        <section id="pause" class="screen hidden">
+            <div class="panel">
+                <h2>ПАУЗА</h2>
+                <button id="btn-resume" class="main-button" type="button">Продовжити</button>
+                <button id="btn-restart" class="secondary-button" type="button">Почати заново</button>
+                <button id="btn-menu-pause" class="secondary-button" type="button">У меню</button>
+            </div>
+        </section>
+
+        <!-- Кінець гри -->
+        <section id="gameover" class="screen hidden">
+            <div class="panel">
+                <h2>ГРУ ЗАКІНЧЕНО</h2>
+                <p id="over-record" class="record hidden">НОВИЙ РЕКОРД!</p>
+                <p id="over-score" class="result">Рахунок: 0</p>
+                <p id="over-best" class="result">Рекорд: 0</p>
+                <button id="btn-restart-over" class="main-button" type="button">Грати ще раз</button>
+                <button id="btn-menu-over" class="secondary-button" type="button">У меню</button>
+            </div>
+        </section>
+
+        <!-- Вікно про розробника -->
+        <div id="developer-modal" class="modal hidden">
+            <div class="panel">
+                <h2>ПРО РОЗРОБНИКА</h2>
+                <p class="dev-data"><span class="label">ПІБ:</span>
+                    Геріч Михайло Володимирович</p>
+                <p class="dev-data"><span class="label">Електронна пошта:</span>
+                    mishagerich010@gmail.com</p>
+                <button id="btn-developer-close" class="main-button" type="button">Закрити</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/sprites.js"></script>
+    <script src="js/input.js"></script>
+    <script src="js/background.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/player.js"></script>
+    <script src="js/objects.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

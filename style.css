@@ -1,0 +1,329 @@
+/* Піксельні шрифти (збережені локально, працюють без інтернету) */
+@font-face {
+    font-family: "Pixelify Sans";
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("fonts/pixelify-cyrillic.woff2") format("woff2");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: "Pixelify Sans";
+    font-weight: 400 700;
+    font-display: swap;
+    src: url("fonts/pixelify-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Press Start 2P";
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/pressstart-cyrillic.woff2") format("woff2");
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+    font-family: "Press Start 2P";
+    font-weight: 400;
+    font-display: swap;
+    src: url("fonts/pressstart-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    background: #050816;
+    color: #ffffff;
+    font-family: "Pixelify Sans", "Courier New", Consolas, monospace;
+}
+
+body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Ігрове поле масштабується під вікно, зберігаючи пропорції 16:9 */
+#game-container {
+    position: relative;
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    container-type: size;
+    border: 4px solid #16224f;
+    background: #060a1d;
+}
+
+#game {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+}
+
+/* ---------- Панель гри ---------- */
+
+.hud {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    font-size: clamp(11px, 1.5vw, 18px);
+    font-size: clamp(10px, 1.7cqw, 18px);
+    text-shadow: 2px 2px 0 #070b1c;
+}
+
+.hud-left {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.hud-right {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    text-align: right;
+    line-height: 1.5;
+}
+
+.label {
+    color: #8ff5e6;
+    font-weight: bold;
+}
+
+.small {
+    color: #cfe8ff;
+    font-size: 0.85em;
+}
+
+.lives {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.life-icon,
+.shield-icon {
+    width: 36px;
+    height: 36px;
+    image-rendering: pixelated;
+}
+
+.energy {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.energy-bar {
+    width: 180px;
+    height: 16px;
+    border: 3px solid #cfe8ff;
+    background: #0d1637;
+}
+
+#energy-fill {
+    width: 0;
+    height: 100%;
+    background: #22d6c3;
+    transition: width 0.15s steps(6);
+}
+
+.turbo {
+    display: flex;
+    gap: 8px;
+}
+
+.abilities {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    pointer-events: auto;
+}
+
+.ability {
+    font: inherit;
+    font-weight: bold;
+    color: #070b1c;
+    background: #8ff5e6;
+    border: 3px solid #070b1c;
+    box-shadow: 3px 3px 0 #070b1c;
+    padding: 6px 10px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.ability:hover {
+    background: #ffffff;
+}
+
+.ability .key,
+.ability .cost {
+    background: #070b1c;
+    color: #ffd93b;
+    padding: 1px 5px;
+}
+
+.ability.unavailable {
+    background: #4d4688;
+    color: #cfe8ff;
+}
+
+.ability.denied {
+    background: #f2a51d;
+    transform: translate(2px, 2px);
+}
+
+.pause-button {
+    background: #ffd93b;
+}
+
+/* ---------- Екрани ---------- */
+
+.screen,
+.modal {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal {
+    background: rgba(7, 11, 28, 0.8);
+    z-index: 5;
+}
+
+.panel {
+    width: min(90%, 640px);
+    max-height: 94%;
+    overflow-y: auto;
+    font-size: clamp(9px, 2.3vh, 16px);
+    font-size: clamp(7px, 2.5cqh, 15px);
+    padding: 1.4em 1.8em;
+    text-align: center;
+    background: rgba(13, 22, 55, 0.92);
+    border: 4px solid #8ff5e6;
+    box-shadow: 6px 6px 0 #070b1c;
+}
+
+.panel h1,
+.panel h2 {
+    font-family: "Press Start 2P", "Pixelify Sans", monospace;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.panel h1 {
+    font-size: 2.4em;
+    color: #ffd93b;
+    letter-spacing: 3px;
+    text-shadow: 3px 3px 0 #070b1c;
+    margin-bottom: 10px;
+}
+
+.panel h2 {
+    font-size: 1.8em;
+    color: #ffd93b;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.panel p {
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.lead {
+    color: #cfe8ff;
+}
+
+.best,
+.result {
+    color: #8ff5e6;
+    font-weight: bold;
+}
+
+.record {
+    color: #070b1c;
+    background: #ffd93b;
+    display: inline-block;
+    padding: 4px 10px;
+    font-weight: bold;
+}
+
+.main-button,
+.secondary-button {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px 14px;
+    font: inherit;
+    font-weight: bold;
+    font-size: 1.1em;
+    cursor: pointer;
+    border: 3px solid #070b1c;
+    box-shadow: 4px 4px 0 #070b1c;
+}
+
+.main-button {
+    background: #ffd93b;
+    color: #070b1c;
+}
+
+.main-button:hover {
+    background: #fff6b8;
+}
+
+.secondary-button {
+    background: #22d6c3;
+    color: #070b1c;
+}
+
+.secondary-button:hover {
+    background: #8ff5e6;
+}
+
+.main-button:active,
+.secondary-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #070b1c;
+}
+
+.hints {
+    list-style: none;
+    margin-top: 12px;
+    color: #cfe8ff;
+    font-size: 0.85em;
+    line-height: 1.6;
+}
+
+.dev-data {
+    text-align: left;
+    background: #0d1637;
+    border: 3px solid #16224f;
+    padding: 0.6em 0.8em;
+    color: #ffffff;
+}
+
+.dev-data .label {
+    display: block;
+}
